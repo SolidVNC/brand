@@ -180,6 +180,16 @@ def build_app_icons(render):
     return finish
 
 
+def build_social(render):
+    """Build the profile picture for GitHub and other services.
+
+    render: Renderer that receives the PNG jobs.
+    """
+    # Services crop the picture to a circle or a rounded square. The mark stays inside both.
+    picture = tile(f'<rect width="96" height="96" fill="{BRAND["pale-blue"]}"/>', 66)
+    render.add(picture, "social/profile-picture.png", 512)
+
+
 def build_tray_icons(render):
     """Build the tray icons and return the job that packs the .ico files.
 
@@ -218,10 +228,11 @@ def build_css():
 
 def main():
     """Delete the old output and build all assets."""
-    for folder in ("logo", "app-icons", "tray"):
+    for folder in ("logo", "app-icons", "social", "tray"):
         shutil.rmtree(ROOT / folder, ignore_errors=True)
     render = Renderer()
     build_logos(render)
+    build_social(render)
     finishers = [build_app_icons(render), build_tray_icons(render)]
     build_css()
     render.run()
