@@ -75,7 +75,7 @@ Use the `symbolic` files when the desktop changes the color of the icons. Use th
 
 ## Build the files
 
-The files in `logo`, `app-icons` and `tray` are build output. Do not edit them. Change the source, then build again.
+The files in `logo`, `app-icons`, `social` and `tray` are build output. Do not edit them. Change the source, then build again.
 
 | Source | Contents |
 | --- | --- |
