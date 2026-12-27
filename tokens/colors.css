@@ -1,0 +1,16 @@
+:root {
+  --solidvnc-navy: #17215C;
+  --solidvnc-pale-blue: #D3E4FF;
+  --solidvnc-coral: #FF7A59;
+  --solidvnc-coral-deep: #E4532F;
+  --solidvnc-white: #FFFFFF;
+  --solidvnc-state-ready-light: #2459E0;
+  --solidvnc-state-ready-dark: #3B7BFF;
+  --solidvnc-state-ready-v: #FFFFFF;
+  --solidvnc-state-connected-light: #D9142B;
+  --solidvnc-state-connected-dark: #FF3B3F;
+  --solidvnc-state-connected-v: #FFFFFF;
+  --solidvnc-state-problem-light: #E3A000;
+  --solidvnc-state-problem-dark: #EDAC00;
+  --solidvnc-state-problem-v: #FFFFFF;
+}

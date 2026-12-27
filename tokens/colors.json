@@ -1,0 +1,14 @@
+{
+  "brand": {
+    "navy": "#17215C",
+    "pale-blue": "#D3E4FF",
+    "coral": "#FF7A59",
+    "coral-deep": "#E4532F",
+    "white": "#FFFFFF"
+  },
+  "states": {
+    "ready": { "light": "#2459E0", "dark": "#3B7BFF", "v": "#FFFFFF" },
+    "connected": { "light": "#D9142B", "dark": "#FF3B3F", "v": "#FFFFFF" },
+    "problem": { "light": "#E3A000", "dark": "#EDAC00", "v": "#FFFFFF" }
+  }
+}
