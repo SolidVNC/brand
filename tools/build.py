@@ -14,7 +14,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from PIL import Image
 
-from marks import FullMark, SmallMark
+from marks import FullMark, SmallMark, overlap_v
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "fonts/FamiljenGrotesk-Bold.ttf"
@@ -41,15 +41,15 @@ def place(body, x, y, size):
     return f'<g transform="translate({x:g} {y:g}) scale({size / 96:g})">{body}</g>'
 
 
-def wordmark(size, tracking=-0.03):
-    """Return the name as outlines, and its width.
+def outlines(text, size, tracking=-0.03):
+    """Return a text as outlines in the brand font, and its width.
 
-    size: font size in units. tracking: letter spacing in em.
+    text: the text. size: font size in units. tracking: letter spacing in em.
     """
     font = TTFont(FONT)
     scale = size / font["head"].unitsPerEm
     buf = hb.Buffer()
-    buf.add_str("SolidVNC")
+    buf.add_str(text)
     buf.guess_segment_properties()
     hb.shape(hb.Font(hb.Face(FONT.read_bytes())), buf)
     glyphs, order, x, out = font.getGlyphSet(), font.getGlyphOrder(), 0, []
@@ -119,7 +119,7 @@ def build_logos(render):
 
     render: Renderer that receives the PNG jobs.
     """
-    text, width = wordmark(64)
+    text, width = outlines("SolidVNC", 64)
     versions = {
         "color": (FULL.color(*MARK_COLORS), BRAND["navy"]),
         "color-on-dark": (FULL.color(BRAND["pale-blue"], BRAND["navy"], BRAND["coral-deep"]), BRAND["white"]),
@@ -219,6 +219,46 @@ def build_tray_icons(render):
     return lambda: [ico(path, frames) for path, frames in packs.items()]
 
 
+def disk_image(line, arrow=""):
+    """Return the background for a macOS disk image, 680 x 440 units.
+
+    line: the instruction below the logo. arrow: optional SVG path data.
+    """
+    w, h = 680, 440
+    name, name_width = outlines("SolidVNC", 30)
+    text, text_width = outlines(line, 19, 0)
+    left = (w - 44 - 10 - name_width) / 2
+    # The strokes are lighter than the tile of the app icon, so the icon stays visible.
+    strokes = "".join(f'<path fill="{color}" d="{path}"/>' for color, path in
+                      zip(("#F0F5FF", "#E9F1FF"), overlap_v(30, 130, 620, 520, 190, 14)))
+    drawn = (f'<path d="{arrow}" fill="none" stroke="{BRAND["coral-deep"]}" stroke-width="7" '
+             'stroke-linecap="round" stroke-linejoin="round"/>') if arrow else ""
+    return svg(
+        f'<rect width="{w}" height="{h}" fill="{BRAND["white"]}"/>{strokes}'
+        + place(FULL.color(*MARK_COLORS), left, 26, 44)
+        + f'<path fill="{BRAND["navy"]}" transform="translate({left + 54:g} 57)" d="{name}"/>'
+        + f'<path fill="{BRAND["navy"]}" transform="translate({(w - text_width) / 2:g} 108)" d="{text}"/>'
+        + drawn, w, h)
+
+
+def build_installers(render):
+    """Build the pictures for the macOS disk images and the macOS installer.
+
+    render: Renderer that receives the PNG jobs.
+    """
+    pictures = {
+        "client": disk_image("Drag both programs to Applications", "M405 232H461M441 212L461 232L441 252"),
+        "server": disk_image("Open the installer to start"),
+    }
+    for name, picture in pictures.items():
+        write(f"installers/macos/{name}.svg", picture)
+        for scale, suffix in ((1, ""), (2, "@2x")):
+            render.add(picture, f"installers/macos/{name}{suffix}.png", 680 * scale, 440 * scale)
+    # The installer shows this in the bottom left corner, on its own background.
+    render.add(tile(f'<rect width="96" height="96" rx="20" fill="{BRAND["pale-blue"]}"/>', 66),
+               "installers/macos/installer.png", 128)
+
+
 def build_css():
     """Write the color tokens as CSS custom properties."""
     lines = [f"  --solidvnc-{k}: {v};" for k, v in BRAND.items()]
@@ -228,11 +268,12 @@ def build_css():
 
 def main():
     """Delete the old output and build all assets."""
-    for folder in ("logo", "app-icons", "social", "tray"):
+    for folder in ("logo", "app-icons", "social", "tray", "installers"):
         shutil.rmtree(ROOT / folder, ignore_errors=True)
     render = Renderer()
     build_logos(render)
     build_social(render)
+    build_installers(render)
     finishers = [build_app_icons(render), build_tray_icons(render)]
     build_css()
     render.run()

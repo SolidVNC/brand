@@ -27,6 +27,7 @@ The tray icon shows the state of the server at a glance.
 | The logo for a page or document | [logo](logo) |
 | An app icon for Windows, macOS, Linux, iOS, Android or the web | [app-icons](app-icons) |
 | A tray or menu bar icon | [tray](tray) |
+| A background for a macOS disk image | [installers](installers) |
 | A profile picture for GitHub or social media | [social](social) |
 | Color values for code | [tokens](tokens) |
 

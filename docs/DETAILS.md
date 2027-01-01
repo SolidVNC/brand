@@ -73,9 +73,21 @@ Use the files in `tray/macos`. These are template images. macOS uses only the tr
 
 Use the `symbolic` files when the desktop changes the color of the icons. Use the `color` files for other desktops. Some desktops, such as GNOME, do not show tray icons by default. Thus, always show the state in the app window also.
 
+## Installer pictures
+
+The files in `installers/macos` are for the disk images. The `@2x` files are for Retina displays. The window has 680 x 440 points.
+
+| File | Use | Center of the icons |
+| --- | --- | --- |
+| `client` | Two programs that go to Applications | (135, 232), (305, 232) and (555, 232) |
+| `server` | One installer | (340, 232) |
+| `installer.png` | The left side of the installer window | |
+
+Keep the background light. Finder writes the file names in black on a picture.
+
 ## Build the files
 
-The files in `logo`, `app-icons`, `social` and `tray` are build output. Do not edit them. Change the source, then build again.
+The files in `logo`, `app-icons`, `social`, `tray` and `installers` are build output. Do not edit them. Change the source, then build again.
 
 | Source | Contents |
 | --- | --- |
