@@ -85,6 +85,14 @@ The files in `installers/macos` are for the disk images. The `@2x` files are for
 
 Keep the background light. Finder writes the file names in black on a picture.
 
+## Social images
+
+`social/repositories` has one image for each repository. GitHub and chat programs show it for a link to the repository. Each image is 1280 x 640 px. `github.png` is for the repository `.github`.
+
+GitHub does not read these files from the repository. To use an image, upload it in the settings of the repository, below **Social preview**. Do this again after each change.
+
+The tags are topics of the repository on GitHub. Keep the two the same.
+
 ## Build the files
 
 The files in `logo`, `app-icons`, `social`, `tray` and `installers` are build output. Do not edit them. Change the source, then build again.
@@ -93,6 +101,8 @@ The files in `logo`, `app-icons`, `social`, `tray` and `installers` are build ou
 | --- | --- |
 | `tools/marks.py` | Shape of the logo and the tray icons |
 | `tokens/colors.json` | Color values |
+| `tools/shapes.py` | SVG documents and text |
+| `tools/social.py` | Text, tags and drawings of the social images |
 | `tools/build.py` | Sizes and file formats |
 
 You must have Python 3 and Node.js.

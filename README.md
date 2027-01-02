@@ -29,6 +29,7 @@ The tray icon shows the state of the server at a glance.
 | A tray or menu bar icon | [tray](tray) |
 | A background for a macOS disk image | [installers](installers) |
 | A profile picture for GitHub or social media | [social](social) |
+| The preview image for links to a repository | [social/repositories](social/repositories) |
 | Color values for code | [tokens](tokens) |
 
 For sizes, color values, usage rules and build steps, read the [brand details](docs/DETAILS.md).
